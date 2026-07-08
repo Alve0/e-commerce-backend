@@ -1,8 +1,12 @@
 import express, { Application, Request, Response } from "express";
 import cors from "cors";
 import { appRouter } from "./routes/router";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./lib/auth";
 
 const app: Application = express();
+
+app.all("/api/auth/*", toNodeHandler(auth));
 
 // parsers
 app.use(express.json());

@@ -9,7 +9,10 @@
 * 🟢 You can import this file directly.
 */
 
+export const ROLE = {
+  USER: 'USER',
+  ADMIN: 'ADMIN',
+  SELLERS: 'SELLERS'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type ROLE = (typeof ROLE)[keyof typeof ROLE]
